@@ -21,11 +21,11 @@ Check off a concept when you can explain it in your own words and in one English
 
 ## 03 — Validation
 - [ ] Mass balance check
-- [ ] Pedigree matrix for data quality scoring
-- [ ] Uncertainty vs. variability
-- [ ] Monte Carlo simulation for LCA results
-- [ ] Sensitivity analysis
-- [ ] Benchmarking against published PEP ecopassports: what is (and is not) comparable
+- [x] Pedigree matrix for data quality scoring
+- [x] Uncertainty vs. variability
+- [x] Monte Carlo simulation for LCA results
+- [x] Sensitivity analysis
+- [x] Benchmarking against published PEP ecopassports: what is (and is not) comparable
 
 ## 04 — CDR Portfolio
 - [ ] Avoidance/reduction vs. removal

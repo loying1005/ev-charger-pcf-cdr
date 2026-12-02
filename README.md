@@ -293,16 +293,21 @@ Where public data did not exist, the study used the closest proxy, scored it low
 - **Climate change only.** Other impact categories are not assessed, and the PCR energy cut-off criterion is checked through climate impact.
 - **No critical review.** Results support a plausibility check, not public comparative claims.
 - **Benchmark limits.** PEPs differ in grid mix, database, PSR version, and phase; agreement in range does not prove each input is right.
-- **Uncertainty not yet quantified.** The Monte Carlo analysis is planned for notebook 03.
+- **Uncertainty is approximate.** The pedigree approach (notebook 03) tends to understate the uncertainty of proxies; the largest proxies are therefore also stress-tested one at a time.
 
 ## Next steps
 
-**Notebook 03 · Validation** (next)
-- Convert the DQR scores into pedigree-based uncertainty ranges and run a Monte Carlo simulation for a 95% range of the total.
-- Sensitivity tests on the largest assumptions: PCB share 20–25%, a higher PC factor or ABS housing, the literal reading of the waste rule, body mass 2.0–6.4 kg, cable 13.1–25 ft.
-- Replace the European use scenario with U.S. charging behaviour, and test the 25th–75th percentile of ENERGY STAR standby power.
-- Test transport and end-of-life alternatives (intracontinental shipping, incineration, U.S. recycling).
-- Formal benchmark against the PEPs, adjusting for grid differences.
+**Notebook 03 · Validation** (in progress)
+- ✅ Monte Carlo (10,000 runs, pedigree uncertainty + ENERGY STAR product variability): 95% range 88–260 kg CO₂e (CA) and 124–455 kg (TX); for a typical wallbox 145–181 kg (CA) and 244–289 kg (TX).
+- ✅ One-at-a-time sensitivity: charging loss and standby power dominate; waste rule, transport and cable length each move the total by less than 7%.
+- ✅ Manufacturing benchmark: 3 of 4 PEPs fall inside the simulated 95% range (34.8–65.9 kg).
+- ⬜ Add a sourced U.S. use intensity to the use-intensity sweep (A01).
+- ⬜ Grid-adjusted per-kWh benchmark: read use-stage kWh from S10–S13.
+- ⬜ End-of-life alternatives (incineration, U.S. recycling).
+
+![Monte Carlo](docs/img/03_monte_carlo.svg)
+
+![Sensitivity](docs/img/03_tornado.svg)
 
 **Notebook 04 · CDR portfolio** (planned)
 - Separate reduction levers first: lower standby power, PCB design, renewable electricity for charging.
@@ -322,7 +327,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 |---|---|
 | [`01_scope_boundary`](notebooks/01_scope_boundary.ipynb) | ✅ Complete |
 | [`02_inventory_calc`](notebooks/02_inventory_calc.ipynb) | ✅ Complete |
-| `03_validation` | ⬜ Not started |
+| [`03_validation`](notebooks/03_validation.ipynb) | 🟡 Core analysis done; U.S. use scenario and grid-adjusted benchmark open |
 | `04_cdr_portfolio` | ⬜ Not started |
 
 ## Sources

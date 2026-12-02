@@ -1,0 +1,19 @@
+test,state,low,high,base,low %,high %,swing kg
+Charging loss P25 - P75 (A17),California,135.25,185.988,162.807,-0.169,0.142,50.738
+Standby power P25 - P75 (A17),California,148.811,192.43,162.807,-0.086,0.182,43.619
+Body mass 2.0 - 6.4 kg (A04),California,147.717,189.226,162.807,-0.093,0.162,41.51
+PCB share (A08),California,151.541,172.295,162.807,-0.069,0.058,20.754
+Waste rule: literal vs. base (A14),California,151.906,162.811,162.807,-0.067,0.0,10.905
+PCB factor -50% (A08),California,153.788,162.811,162.807,-0.055,0.0,9.023
+Cable 13.1 - 25 ft (A02),California,156.265,163.411,162.807,-0.04,0.004,7.147
+PC proxy factor +50% (A10),California,162.811,167.5,162.807,0.0,0.029,4.689
+Distribution: national vs. base (A16),California,160.0,162.811,162.807,-0.017,0.0,2.811
+Charging loss P25 - P75 (A17),Texas,212.534,311.754,266.426,-0.202,0.17,99.22
+Standby power P25 - P75 (A17),Texas,239.053,324.351,266.426,-0.103,0.217,85.298
+Body mass 2.0 - 6.4 kg (A04),Texas,251.336,292.845,266.426,-0.057,0.099,41.51
+PCB share (A08),Texas,255.16,275.914,266.426,-0.042,0.036,20.754
+Waste rule: literal vs. base (A14),Texas,255.525,266.43,266.426,-0.041,0.0,10.905
+PCB factor -50% (A08),Texas,257.407,266.43,266.426,-0.034,0.0,9.023
+Cable 13.1 - 25 ft (A02),Texas,259.884,267.031,266.426,-0.025,0.002,7.147
+PC proxy factor +50% (A10),Texas,266.43,271.119,266.426,0.0,0.018,4.689
+Distribution: national vs. base (A16),Texas,263.619,266.43,266.426,-0.011,0.0,2.811
