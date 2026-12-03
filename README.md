@@ -318,6 +318,12 @@ Where public data did not exist, the study used the closest proxy, scored it low
 | [`02_inventory_calc`](notebooks/02_inventory_calc.ipynb) | ✅ Complete |
 | `03_design_levers` | 🔄 In progress |
 
+## Revision history
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-03 | Goal changed from "design a CDR plan to neutralize the residual emissions" to "evaluate design levers that cut the hotspots, with their business case." Validation (Monte Carlo, sensitivity tests) and CDR portfolio notebooks dropped. | The project's purpose moved from carbon removal to product decisions. |
+
 ## Sources
 
 Full list with notes: [`data/raw/SOURCES.md`](data/raw/SOURCES.md).
