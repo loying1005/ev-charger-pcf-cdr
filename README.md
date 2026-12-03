@@ -1,6 +1,6 @@
 # Carbon Footprint of a Typical Level 2 AC Wallbox
 
-A cradle-to-grave product carbon footprint (PCF) of a typical U.S. Level 2 AC EV charger (wallbox), built entirely from public data. It is the first half of a study that will size a carbon dioxide removal (CDR) plan for the charger's residual emissions.
+A cradle-to-grave product carbon footprint (PCF) of a typical U.S. Level 2 AC EV charger (wallbox), built entirely from public data. Notebook 03 turns the hotspots into design levers and a business case.
 
 **🌐 Website version:** https://loying1005.github.io/ev-charger-pcf-cdr/
 
@@ -14,7 +14,7 @@ A cradle-to-grave product carbon footprint (PCF) of a typical U.S. Level 2 AC EV
 | | |
 |---|---|
 | **Reduce** | Find the hotspots that product design and energy choices can cut. |
-| **Neutralize** | Quantify the residual emissions a CDR portfolio must remove. |
+| **Decide** | Turn the hotspots into design levers with a business case. |
 | **Check** | Test the result for plausibility against published PEPs. |
 
 ## Research questions
@@ -25,7 +25,7 @@ A cradle-to-grave product carbon footprint (PCF) of a typical U.S. Level 2 AC EV
 | RQ2 | Which life cycle stages and materials are the emission hotspots? |
 | RQ3 | How much does the installation location change the result, California vs. Texas? |
 | RQ4 | Is the result consistent with published PEPs for similar wallboxes? |
-| RQ5 | Which CDR portfolio could credibly neutralize the residual emissions? |
+| RQ5 | Which design levers cut the footprint, and when do they pay off? |
 
 ## Results
 
@@ -65,14 +65,14 @@ Over its 10-year life the charger is always in one of three modes. Under the PSR
 
 | Mode | What happens | Hours in 10 years | Power | Electricity | California (kg CO₂e) | Texas (kg CO₂e) |
 |---|---|---:|---:|---:|---:|---:|
-| Charging | Power flows to the car; the charger loses some as heat | 2,446 (2.8%) | 104.4 W loss | 255.2 kWh (43.9%) | 47.7 | 93.2 |
-| Idle, car plugged in | Car is connected but full, waiting | 10,034 (11.5%) | 6.1 W | 60.8 kWh (10.5%) | 11.3 | 22.2 |
-| No vehicle | Nothing connected; charger on standby | 75,120 (85.8%) | 3.5 W | 264.8 kWh (45.6%) | 49.4 | 96.7 |
+| Charging | Power flows to the car; the charger loses some as heat | 2,446 (2.8%) | 104.355 W loss | 255.2 kWh (43.9%) | 47.7 | 93.2 |
+| Idle, car plugged in | Car is connected but full, waiting | 10,034 (11.5%) | 6.055 W | 60.8 kWh (10.5%) | 11.3 | 22.2 |
+| No vehicle | Nothing connected; charger on standby | 75,120 (85.8%) | 3.525 W | 264.8 kWh (45.6%) | 49.4 | 96.7 |
 | **Total** | | **87,600** | | **580.8 kWh** | **108.4** | **212.1** |
 
-> **Note:** The no-vehicle standby draws only 3.5 W (median), but under the PSR scenario it lasts 86% of the life. Over 10 years it emits 49.4 kg CO₂e in California, about the same as manufacturing the whole charger (49.5 kg). Across the middle half of ENERGY STAR chargers (2.7–5.2 W) the range is 39–73 kg, so standby and manufacturing are the same order of magnitude; in Texas, standby is about twice manufacturing. Cutting standby power is the cheapest reduction lever before any carbon removal is needed.
+> **Note:** The no-vehicle standby draws only 3.525 W (median), but under the PSR scenario it lasts 86% of the life. Over 10 years it emits 49.4 kg CO₂e in California, about the same as manufacturing the whole charger (49.5 kg). Across the middle half of ENERGY STAR chargers (2.7–5.2 W) the range is 39–73 kg, so standby and manufacturing are the same order of magnitude; in Texas, standby is about twice manufacturing. Cutting standby power is therefore a design lever, evaluated in notebook 03.
 
-Power = median of 386 ENERGY STAR-certified Level 2 chargers (S21); hours follow the PSR-0018 scenario (S01): 1,040 charges × 27.09 kWh, 12 hours plugged in per charge. Emissions = electricity × state grid factor (0.1867 kg CO₂e/kWh California, 0.3651 Texas; eGRID2023 with grid losses, S20). Each mode's share of emissions equals its share of electricity, because all three use the same grid. The 86% comes from the PSR reference scenario (a European survey), not U.S. measurements; a U.S. charging pattern and the full standby range will be tested in notebook 03. The 39–73 kg range uses the 25th–75th percentile of S21 no-vehicle power.
+Power = median of 386 ENERGY STAR-certified Level 2 chargers (S21); hours follow the PSR-0018 scenario (S01): 1,040 charges × 27.09 kWh, 12 hours plugged in per charge. Emissions = electricity × state grid factor (0.1867 kg CO₂e/kWh California, 0.3651 Texas; eGRID2023 with grid losses, S20). Each mode's share of emissions equals its share of electricity, because all three use the same grid. The 86% comes from the PSR reference scenario (a European survey), not U.S. measurements; a U.S. charging pattern was not tested (out of scope; see Limitations). The 39–73 kg range uses the 25th–75th percentile of S21 no-vehicle power.
 
 ## What drives manufacturing
 
@@ -128,7 +128,7 @@ Six decisions made before any number was calculated. Each one constrains everyth
 <summary><b>§1 Goal</b> — Why the footprint is calculated and for whom.</summary>
 
 - **Problem:** Define intended application, audience, and whether public comparisons are made.
-- **Solution:** Two uses (hotspots; residual emissions for CDR) plus a benchmark against PEPs; no third-party review, so no comparative claims.
+- **Solution:** Two uses (hotspots; design levers to cut them) plus a benchmark against PEPs; no third-party review, so no comparative claims.
 - **Result:** Framed as a screening-level study following the ISO 14067 framework through PCR ed4 and PSR-0018.
 - **Note:** Goal statement that sets how rigorous every later choice must be.
 </details>
@@ -137,7 +137,7 @@ Six decisions made before any number was calculated. Each one constrains everyth
 <summary><b>§2 Functional unit and reference flow</b> — What one unit of the product's function is.</summary>
 
 - **Problem:** Per wallbox or per kWh? The PSR also gives a 10-year lifetime and 28,251 kWh, derived from a French driving survey.
-- **Solution:** Adopted the PSR-0018 functional unit (1 kWh supplied to one vehicle) for comparability, and kept the declared unit (one wallbox, 10 years) for CDR sizing.
+- **Solution:** Adopted the PSR-0018 functional unit (1 kWh supplied to one vehicle) for comparability, and kept the declared unit (one wallbox, 10 years) for per-product results and design levers.
 - **Result:** Reference flow: 1/28,251 of one single-point wallbox per kWh, including the attached cable, packaging, and supplied accessories.
 - **Note:** Cable presence and length were verified from four U.S. datasheets instead of assumed: 23–25 ft, base 24 ft (A02).
 </details>
@@ -165,8 +165,8 @@ Six decisions made before any number was calculated. Each one constrains everyth
 
 - **Problem:** Public data only, unknown production location.
 - **Solution:** PCR ed4 §2.9: data within 10 years, global or regional averages (A03), U.S. grid data for use, PCR source priority, DQR = (TeR + GR + TiR) / 3.
-- **Result:** The same scores are reused in notebook 03 to derive pedigree uncertainty ranges.
-- **Note:** One scoring basis for both the quality report and the Monte Carlo analysis.
+- **Result:** Scores reported per dataset; pedigree-based uncertainty ranges were not derived (out of scope).
+- **Note:** One scoring basis for the data quality report.
 </details>
 
 <details>
@@ -293,22 +293,16 @@ Where public data did not exist, the study used the closest proxy, scored it low
 - **Climate change only.** Other impact categories are not assessed, and the PCR energy cut-off criterion is checked through climate impact.
 - **No critical review.** Results support a plausibility check, not public comparative claims.
 - **Benchmark limits.** PEPs differ in grid mix, database, PSR version, and phase; agreement in range does not prove each input is right.
-- **Uncertainty not yet quantified.** The Monte Carlo analysis is planned for notebook 03.
+- **Uncertainty not quantified.** No Monte Carlo analysis was run (out of scope).
+- **Sensitivity analyses not performed.** The planned tests of A01–A19 (U.S. use scenario, cable length, body mass, PCB share, PC factor or ABS housing, waste rule, transport and end-of-life alternatives, ENERGY STAR percentiles, and others) were not run; see the Sensitivity column of the assumptions log.
 
 ## Next steps
 
-**Notebook 03 · Validation** (next)
-- Convert the DQR scores into pedigree-based uncertainty ranges and run a Monte Carlo simulation for a 95% range of the total.
-- Sensitivity tests on the largest assumptions: PCB share 20–25%, a higher PC factor or ABS housing, the literal reading of the waste rule, body mass 2.0–6.4 kg, cable 13.1–25 ft.
-- Replace the European use scenario with U.S. charging behaviour, and test the 25th–75th percentile of ENERGY STAR standby power.
-- Test transport and end-of-life alternatives (intracontinental shipping, incineration, U.S. recycling).
-- Formal benchmark against the PEPs, adjusting for grid differences.
-
-**Notebook 04 · CDR portfolio** (planned)
-- Separate reduction levers first: lower standby power, PCB design, renewable electricity for charging.
-- Size the residual emissions to neutralize, including an uncertainty buffer from notebook 03.
-- Score removal options (afforestation, biochar, direct air capture and others) on additionality, permanence, reversal risk, MRV, cost, and ex-ante vs. ex-post issuance.
-- Recommend a portfolio per wallbox; CDR prices and standards are to be verified at the time of analysis.
+**Notebook 03 · Design levers & business case** (in progress)
+- Turn the hotspots into design levers: lower standby power (inside the PCF boundary), a second hardware lever (inside the boundary), and grid-aware smart charging (outside the boundary, qualitative only).
+- Carbon and customer impact per lever, California vs. Texas.
+- Business case from thresholds, not forecasts: customer TCO, break-even volume, NPV and payback, sensitivity.
+- Roadmap, recommendation, and KPIs.
 
 **Data to improve** (open items)
 - Request the PlasticsEurope PC eco-profile.
@@ -322,8 +316,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 |---|---|
 | [`01_scope_boundary`](notebooks/01_scope_boundary.ipynb) | ✅ Complete |
 | [`02_inventory_calc`](notebooks/02_inventory_calc.ipynb) | ✅ Complete |
-| `03_validation` | ⬜ Not started |
-| `04_cdr_portfolio` | ⬜ Not started |
+| `03_design_levers` | 🔄 In progress |
 
 ## Sources
 

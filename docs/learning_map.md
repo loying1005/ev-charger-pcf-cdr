@@ -19,20 +19,9 @@ Check off a concept when you can explain it in your own words and in one English
 - [ ] Location-based vs. market-based electricity accounting
 - [x] End-of-life modeling approaches
 
-## 03 — Validation
-- [ ] Mass balance check
-- [ ] Pedigree matrix for data quality scoring
-- [ ] Uncertainty vs. variability
-- [ ] Monte Carlo simulation for LCA results
-- [ ] Sensitivity analysis
-- [ ] Benchmarking against published PEP ecopassports: what is (and is not) comparable
-
-## 04 — CDR Portfolio
-- [ ] Avoidance/reduction vs. removal
-- [ ] Neutralization vs. compensation; role of residual emissions
-- [ ] Additionality
-- [ ] Permanence and reversal risk; buffer pools
-- [ ] MRV (measurement, reporting, verification)
-- [ ] Ex-ante vs. ex-post credit issuance
-- [ ] Removal pathways: afforestation/reforestation, biochar, DAC, and others
-- [ ] Portfolio design and cost trade-offs
+## 03 — Design Levers & Business Case
+- [ ] Turning hotspots into design levers; inside vs. outside the PCF boundary
+- [ ] Customer total cost of ownership (TCO) and present value
+- [ ] Break-even volume, NPV, and payback
+- [ ] Sensitivity (tornado) analysis
+- [ ] Prioritization, roadmap (stage-gate vs. agile), and KPIs
