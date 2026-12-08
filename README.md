@@ -356,7 +356,10 @@ ev-charger-pcf-cdr/
 │   ├── raw/            # Public source data (see SOURCES.md)
 │   └── processed/      # Cleaned and derived tables
 └── docs/
-    ├── index.html            # Website version of this README (GitHub Pages)
+    ├── index.html            # Website: overview (GitHub Pages)
+    ├── scope.html            # Website: notebook 01, scope and boundary
+    ├── footprint.html        # Website: notebook 02, inventory and footprint
+    ├── design-levers.html    # Website: notebook 03, design levers & business case
     ├── img/                  # Chart images used in this README
     ├── learning_map.md       # Concepts covered in each step
     └── assumptions_log.md    # Every assumption, with rationale and source

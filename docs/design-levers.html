@@ -135,6 +135,16 @@ summary .gist { grid-column: 2 / 3; color: var(--muted); font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: no-preference) { details[open] .body { animation: fade .2s ease; } }
 @keyframes fade { from { opacity: .6; } to { opacity: 1; } }
+
+/* Tab bar shared by the four pages */
+.tabs { max-width: 860px; margin: 0 auto 36px; display: flex; gap: 2px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+.tabs a { font-family: var(--font-data); font-size: 0.8rem; letter-spacing: 0.02em; padding: 10px 14px 9px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
+@media (max-width: 560px) { .tabs { flex-wrap: wrap; } .tabs a { padding: 8px 9px 7px; font-size: 0.76rem; } }
+.nbcard h3 a { color: inherit; }
+.nbcard .k { font-family: var(--font-data); font-size: 0.74rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.nbcard .more { font-weight: 500; }
 </style>
 
 <style>
@@ -159,20 +169,21 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
 @media (max-width: 760px) { .kpis, .cards { grid-template-columns: 1fr; } }
 </style>
 
+<nav class="tabs" aria-label="Pages"><a href="./">Overview</a><a href="scope.html">01 · Scope</a><a href="footprint.html">02 · Footprint</a><a href="design-levers.html" aria-current="page">03 · Design levers</a></nav>
 <main>
   <header style="display:grid; gap:14px">
-    <div class="eyebrow"><a href="./">← Wallbox carbon footprint</a> · Notebook 03 · Design levers &amp; business case</div>
+    <div class="eyebrow">Notebook 03 · Design levers &amp; business case</div>
     <h1>Design levers &amp; business case</h1>
     <p class="lede">Which changes cut the lifetime emissions of a typical U.S. Level 2 home charger, and when do they pay off? Three levers, tested with the same footprint model and the same financial method.</p>
 
     <!-- 0. Summary box -->
     <div class="summary" aria-labelledby="sumh">
       <h3 id="sumh" class="intro-h">Summary</h3>
-      <p class="rec"><strong>Recommendation:</strong> ship the standby-power fix (A) now and an 18 ft default cable (B1) next; pilot smart charging (C) in Texas only if a partner will pay for charging on a carbon signal.</p>
+      <p class="rec"><strong>Key finding:</strong> smart charging (C) would have had by far the largest carbon effect of the three options in Texas in 2025, more than 30 times the standby fix (A). It acts on the car's charging electricity, so it is reported separately and is not counted in the product footprint, and it pays off only if a partner pays for the value it creates.</p>
       <div class="kpis">
-        <div><span class="kv num">−9.3% / −9.8%</span><span>lifetime footprint per charger with A + B1, California / Texas</span></div>
-        <div><span class="kv num">$10–20</span><span>saved by the customer over 10 years with A (Texas / California)</span></div>
-        <div><span class="kv num">&lt; 1%</span><span>of the value pool covers $250k of R&amp;D for C at 100,000 units, but only if a partner pays at all</span></div>
+        <div><span class="kv num">~730 vs. 4–23 kg</span><span>CO₂e per charger over 10 years: what C would have avoided on the customer side in Texas (2025 grid, indicative upper bound) vs. what A or B1 cuts from the product footprint</span></div>
+        <div><span class="kv num">$441 vs. $10–20</span><span>10-year value per charger: C's wholesale value pool (not a customer bill saving) vs. the customer bill saving from A</span></div>
+        <div><span class="kv num">&lt; 1%</span><span>of C's value pool, passed on by a partner, repays $250k of R&amp;D at 100,000 units</span></div>
       </div>
     </div>
 
@@ -186,7 +197,7 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
   <!-- 1. Problem & scope -->
   <section aria-labelledby="problem">
     <h2 id="problem">1 · Problem &amp; scope</h2>
-    <p>Goal: cut the charger's lifetime emissions while improving its financial performance. Product: a typical U.S. residential Level 2 AC wallbox with an attached cable, over a 10-year life, cradle to grave (ISO 14067 framework, PSR-0018). The baseline footprint is <span class="num">162.8 kg CO₂e</span> per charger in California and <span class="num">266.4 kg</span> in Texas (<a href="./#results">notebook 02</a>).</p>
+    <p>Goal: cut the charger's lifetime emissions while improving its financial performance. Product: a typical U.S. residential Level 2 AC wallbox with an attached cable, over a 10-year life, cradle to grave (ISO 14067 framework, PSR-0018). The baseline footprint is <span class="num">162.8 kg CO₂e</span> per charger in California and <span class="num">266.4 kg</span> in Texas (<a href="footprint.html#results">notebook 02</a>).</p>
     <div class="tablewrap">
       <table>
         <tbody>
