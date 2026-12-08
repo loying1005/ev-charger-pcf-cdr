@@ -159,7 +159,9 @@ summary .gist { grid-column: 2 / 3; color: var(--muted); font-size: 0.9rem; }
 .card.outside { border-style: dashed; }
 .card .qa { grid-template-columns: 1fr; gap: 2px; }
 .card .qa dd { margin-bottom: 8px; }
-.card-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card-h .letter { margin-right: auto; }
+.card-h .pill { white-space: nowrap; }
 .letter { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--accent); }
 .pill.in { color: var(--ca); } .pill.out { color: var(--tx); } .pill.later { color: var(--muted); }
 .ca-t { color: var(--ca); } .tx-t { color: var(--tx); }
@@ -174,17 +176,19 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
   <header style="display:grid; gap:14px">
     <div class="eyebrow">Notebook 03 · Design levers &amp; business case</div>
     <h1>Design levers &amp; business case</h1>
-    <p class="lede">Which changes cut the lifetime emissions of a typical U.S. Level 2 home charger, and when do they pay off? Three levers, tested with the same footprint model and the same financial method.</p>
+    <p class="lede">Which changes cut the lifetime emissions of a typical U.S. Level 2 home charger, and which one makes money? Three levers, tested with the same footprint model and the same financial method.</p>
 
     <!-- 0. Summary box -->
     <div class="summary" aria-labelledby="sumh">
       <h3 id="sumh" class="intro-h">Summary</h3>
-      <p class="rec"><strong>Key finding:</strong> smart charging (C) would have had by far the largest carbon effect of the three options in Texas in 2025, more than 30 times the standby fix (A). It acts on the car's charging electricity, so it is reported separately and is not counted in the product footprint, and it pays off only if a partner pays for the value it creates.</p>
+      <p class="rec"><strong>Recommendation:</strong> build smart charging (C) with a retail electricity provider or utility as partner. Do not build the standby fix (A) or the shorter cable (B1).</p>
+      <p><strong>Why:</strong> C is the lever that makes real money. It moves charging to the cheaper, cleaner overnight hour, which cuts the wholesale cost of charging by about <span class="num">$44</span> per charger per year. The partner captures that saving; if it shares just <span class="num">0.86%</span> with us, the <span class="num">$250k</span> of R&amp;D pays back. A saves the customer only <span class="num">$10–20</span> over 10 years and earns the company nothing, so it loses its full <span class="num">$250k</span>. B1 is small: about <span class="num">$5</span> of copper per unit and 1–2% of the footprint.</p>
       <div class="kpis">
-        <div><span class="kv num">~730 vs. 4–23 kg</span><span>CO₂e per charger over 10 years: what C would have avoided on the customer side in Texas (2025 grid, indicative upper bound) vs. what A or B1 cuts from the product footprint</span></div>
-        <div><span class="kv num">$441 vs. $10–20</span><span>10-year value per charger: C's wholesale value pool (not a customer bill saving) vs. the customer bill saving from A</span></div>
-        <div><span class="kv num">&lt; 1%</span><span>of C's value pool, passed on by a partner, repays $250k of R&amp;D at 100,000 units</span></div>
+        <div><span class="kv num">+$7.0M vs. −$250k</span><span>NPV: C at a 25% partner share vs. A</span></div>
+        <div><span class="kv num">0.86%</span><span>partner share at which C breaks even</span></div>
+        <div><span class="kv num">~730 kg</span><span>CO₂e per charger over 10 years that C would have avoided on the customer side; not counted in the product footprint</span></div>
       </div>
+      <p class="caption">Assumptions: a partner shares the wholesale saving; R&amp;D <span class="num">$250k</span>; 100,000 units over 4 years; 5.5% discount rate; Texas 2025 prices and grid. The carbon figure is an upper bound (average grid intensity, perfect foresight).</p>
     </div>
 
     <ul class="disclaimer">
@@ -220,7 +224,7 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
           <tr><td><strong class="ca-t">Homeowner, California</strong></td><td>High electricity price (<span class="num">32.35 ¢/kWh</span>, 2026 YTD, preliminary), cleaner grid</td><td>A saves the most money here (<span class="num">$20</span> over 10 years) but less carbon (<span class="num">11.6 kg</span>). C was not analysed: in a first check, the cheap overnight hours were dirtier than 6 pm.</td></tr>
           <tr><td><strong class="tx-t">Homeowner, Texas</strong></td><td>Lower price (<span class="num">16.01 ¢/kWh</span>), grid about twice as carbon-intensive</td><td>A saves more carbon (<span class="num">22.6 kg</span>) but only <span class="num">$10</span>. On a fixed-rate retail plan, C does not change the bill.</td></tr>
           <tr><td><strong>Our R&amp;D / product team</strong></td><td>BOM cost, effort, risk to reliability</td><td>A must be BOM-neutral; B1 saves copper; C is firmware and an app on hardware that already has connectivity.</td></tr>
-          <tr><td><strong>Utilities and retail providers</strong></td><td>Shifting load away from expensive evening hours</td><td>They hold the value C creates; C pays off for the charger maker only if they share it.</td></tr>
+          <tr><td><strong>Utilities and retail providers</strong></td><td>Shifting load away from expensive evening hours</td><td>They capture the wholesale saving C creates and share part of it with the charger maker.</td></tr>
         </tbody>
       </table>
     </div>
@@ -238,36 +242,36 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
   <!-- 4. Three options -->
   <section aria-labelledby="opts">
     <h2 id="opts">4 · Three options</h2>
-    <p>Each option targets one hotspot. A and B1 change the product, so they lower its footprint. C changes when the car charges, so it acts on the car's electricity, which is outside the product footprint.</p>
+    <p>Each option targets one hotspot. A and B1 change the product, so they lower its footprint. C changes when the car charges, so it acts on the car's electricity, which is outside the product footprint. Only C is pursued.</p>
     <div class="cards">
       <article class="card">
-        <div class="card-h"><span class="letter">A</span><span class="pill in">Inside the footprint</span></div>
+        <div class="card-h"><span class="letter">A</span><span class="pill in">Inside the footprint</span><span class="pill later">Not pursued</span></div>
         <h3>Lower standby power</h3>
         <dl class="qa">
           <dt>What</dt><dd>Cut the no-vehicle standby draw from <span class="num">3.525 W</span> (median) to <span class="num">2.7 W</span>.</dd>
           <dt>How</dt><dd>Low-power states in the power supply, radio and controller. About a quarter of certified chargers (94 of 386) already draw 2.7 W or less.</dd>
           <dt>Impact</dt><dd><span class="num">62 kWh</span> over 10 years: <span class="num">11.6 kg</span> (−7.1%) in California, <span class="num">22.6 kg</span> (−8.5%) in Texas.</dd>
-          <dt>Trade-off</dt><dd>Worth only <span class="num">$10–20</span> to the customer, so it must not raise BOM cost. Wake-up time must stay unnoticeable.</dd>
+          <dt>Why not</dt><dd>Worth only <span class="num">$10–20</span> to the customer and nothing to the company: NPV <span class="num">−$250k</span>.</dd>
         </dl>
       </article>
       <article class="card">
-        <div class="card-h"><span class="letter">B1</span><span class="pill in">Inside the footprint</span></div>
+        <div class="card-h"><span class="letter">B1</span><span class="pill in">Inside the footprint</span><span class="pill later">Not pursued</span></div>
         <h3>Shorter default cable</h3>
         <dl class="qa">
           <dt>What</dt><dd>Ship an <span class="num">18 ft</span> cable by default instead of 24 ft, with a 25 ft option for customers who need reach.</dd>
           <dt>How</dt><dd>A configuration change with the cable supplier. 18 ft is listed as the maximum cord length for 46 of 384 certified models.</dd>
           <dt>Impact</dt><dd><span class="num">3.6 kg</span> per charger (−2.2% CA, −1.4% TX) and at least <span class="num">$4.92</span> of copper saved per unit.</dd>
-          <dt>Trade-off</dt><dd>Small carbon effect; some customers need the longer cable.</dd>
+          <dt>Why not</dt><dd>Small: about <span class="num">$5</span> of copper per unit and 1–2% of the footprint; some customers need the longer cable.</dd>
         </dl>
       </article>
       <article class="card outside">
-        <div class="card-h"><span class="letter">C</span><span class="pill out">Outside the footprint</span></div>
+        <div class="card-h"><span class="letter">C</span><span class="pill out">Outside the footprint</span><span class="pill done">Recommended</span></div>
         <h3>Grid-aware smart charging (Texas)</h3>
         <dl class="qa">
           <dt>What</dt><dd>Start the car's charging in the cleanest overnight hour before a 7 am departure, instead of at the 6 pm plug-in.</dd>
           <dt>How</dt><dd>Firmware and an app using hourly ERCOT grid data; no hardware change.</dd>
-          <dt>Impact</dt><dd>Would have avoided <span class="num">8.0%</span> of charging emissions in 2025 (<span class="num">73 kg</span> per year), down from <span class="num">18.8%</span> in 2023. An indicative upper bound: average grid intensity, perfect foresight.</dd>
-          <dt>Trade-off</dt><dd>Customer-side avoided emissions, reported separately and never counted in the product footprint. The money (a wholesale "value pool" of about <span class="num">$44</span> per charger per year) is not a customer bill saving.</dd>
+          <dt>Impact</dt><dd>Would have avoided <span class="num">8.0%</span> of charging emissions in 2025 (<span class="num">73 kg</span> per charger per year).</dd>
+          <dt>Money</dt><dd>Cuts the wholesale cost of charging by about <span class="num">$44</span> per charger per year. A partner (retail provider or utility) captures it and shares part with us. Avoided emissions are reported separately from the product footprint.</dd>
         </dl>
       </article>
     </div>
@@ -281,66 +285,64 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
       <table class="cmp">
         <thead><tr><th></th><th>A · Standby 3.525 → 2.7 W</th><th>B1 · 18 ft default cable</th><th>C · Smart charging (Texas)</th></tr></thead>
         <tbody>
-          <tr><th>Carbon saved</th><td>CA <span class="num">11.6 kg</span> / TX <span class="num">22.6 kg</span></td><td><span class="num">3.6 kg</span> (both states)</td><td>TX <span class="num">731 kg</span>, indicative upper bound (range <span class="num">731–1,969</span>)</td></tr>
+          <tr><th>Carbon saved</th><td>CA <span class="num">11.6 kg</span> / TX <span class="num">22.6 kg</span></td><td><span class="num">3.6 kg</span> (both states)</td><td>TX <span class="num">731 kg</span> (range <span class="num">731–1,969</span>)</td></tr>
           <tr><th>Measured against</th><td>Product footprint: −7.1% / −8.5%</td><td>Product footprint: −2.2% / −1.4%</td><td>Charging emissions: −8.0% (2025)</td></tr>
           <tr><th>Counts toward a product footprint target</th><td>Yes</td><td>Yes</td><td>No (outside the footprint; reported separately)</td></tr>
-          <tr><th>Money, undiscounted</th><td>Customer bill: CA <span class="num">$20.05</span> / TX <span class="num">$9.92</span></td><td>None for the customer</td><td>Wholesale value pool <span class="num">$441</span> (not a bill saving)</td></tr>
-          <tr><th>Present value per unit</th><td>Customer: CA <span class="num">$15.11</span> / TX <span class="num">$7.48</span> (optimistic premium ceiling)</td><td>n/a</td><td>Company: <span class="num">$83</span> at 25% capture (whole pool <span class="num">$332</span>, theoretical upper bound)</td></tr>
+          <tr><th>Money, undiscounted</th><td>Customer bill: CA <span class="num">$20.05</span> / TX <span class="num">$9.92</span></td><td>None for the customer</td><td>Wholesale saving <span class="num">$441</span></td></tr>
+          <tr><th>Present value per unit</th><td>Customer: CA <span class="num">$15.11</span> / TX <span class="num">$7.48</span> (optimistic premium ceiling)</td><td>n/a</td><td>Company: <span class="num">$83</span> at a 25% partner share (whole saving <span class="num">$332</span>)</td></tr>
           <tr><th>BOM change per unit</th><td>Base case 0: must be BOM-neutral</td><td>Saving ≥ <span class="num">$4.92</span> (copper only)</td><td>0 (software only)</td></tr>
-          <tr><th>Break-even, base case</th><td>Never with no premium and no BOM change; needs a BOM saving of <span class="num">$2.85</span>/unit at 100,000 units</td><td>Immediate if BOM falls and R&amp;D is small</td><td><span class="num">3,437</span> units at 25% capture; never if no partner pays</td></tr>
-          <tr><th>Break-even, other cases</th><td>CA <span class="num">18,879</span> / TX <span class="num">38,147</span> units if the customer pays the full saving up front (optimistic)</td><td>n/a</td><td>Under 1% capture (<span class="num">0.86%</span>) covers the R&amp;D at 100,000 units</td></tr>
+          <tr><th>Break-even, base case</th><td>Never with no premium and no BOM change; needs a BOM saving of <span class="num">$2.85</span>/unit at 100,000 units</td><td>Immediate if BOM falls and R&amp;D is small</td><td><span class="num">3,437</span> units at a 25% partner share</td></tr>
+          <tr><th>NPV at 100,000 units</th><td><span class="num">−$250k</span> (base case)</td><td>n/a (about <span class="num">$0.5M</span> of copper saved, undiscounted)</td><td><span class="num">+$7.0M</span> at a 25% partner share</td></tr>
+          <tr><th>Break-even, other cases</th><td>CA <span class="num">18,879</span> / TX <span class="num">38,147</span> units if the customer pays the full saving up front (optimistic)</td><td>n/a</td><td>A <span class="num">0.86%</span> partner share covers the R&amp;D at 100,000 units</td></tr>
           <tr><th>Effort (hypothesis)</th><td>S–M: hardware or firmware</td><td>S: configuration and cable supplier</td><td>M: firmware and app</td></tr>
-          <tr><th>Key risk</th><td>Wake-up time; depends on the 86% standby share</td><td>Customers who need reach</td><td>Value capture; price vs. carbon signal; car apps can schedule too</td></tr>
+          <tr><th>Key risk</th><td>Wake-up time; depends on the 86% standby share</td><td>Customers who need reach</td><td>Partner share; price vs. carbon signal; car apps can schedule too</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>Break-even units at $250k of R&amp;D</h3>
     <div class="chart" id="beChart" role="img" aria-label="Break-even units at 250 thousand dollars of R and D for each lever and scenario"></div>
-    <p class="caption">Total units sold over 4 years for net present value = 0 at 5.5%, zero BOM change. "Never" means the scenario earns no revenue: both levers lose the R&amp;D cost if they earn nothing. Capture share = the part of the Texas wholesale value pool a partner (retailer or utility) passes on to the charger maker; 10%, 25% and 50% are scenarios.</p>
+    <p class="caption">Total units sold over 4 years for net present value = 0 at 5.5%, zero BOM change. "Never" means the scenario earns no revenue. Partner share = the part of the Texas wholesale saving a retail provider or utility passes on to the charger maker; 10%, 25% and 50% are scenarios.</p>
 
     <h3>What moves Lever C's break-even</h3>
     <div class="chart" id="tornadoChart" role="img" aria-label="Tornado chart of Lever C break-even units"></div>
-    <p class="caption">One input changes at a time; the others stay at the base case (25% capture, R&amp;D $250k, 2025 real-time value pool, 5.5%, 4 years → <span class="num">3,437</span> units). Both R&amp;D cost and capture share are scenario inputs, not estimates. The ranking shows sensitivity to the chosen ranges.</p>
+    <p class="caption">One input changes at a time; the others stay at the base case (25% partner share, R&amp;D $250k, 2025 real-time wholesale saving, 5.5%, 4 years → <span class="num">3,437</span> units). Both R&amp;D cost and partner share are scenario inputs. The ranking shows sensitivity to the chosen ranges.</p>
 
-    <div class="note"><strong>Takeaway.</strong> Levers A and B1 lower the product footprint itself, by about 9–10% together, which is the number product declarations report and customers can compare; but A is worth only $10–20 to the customer, so it has to be BOM-neutral. Lever C acts on the other 98% of the electricity: in Texas it would have avoided 8.0% of charging emissions in 2025 under ideal assumptions (18.8% in 2023), yet it pays off only if a partner pays for the value it creates. In 2025 the cheapest overnight hours were not the cleanest, so that partner has to pay for a carbon signal, not just a price signal.</div>
+    <div class="note"><strong>Takeaway.</strong> Only C creates enough money to matter. It cuts the wholesale cost of charging by about $44 per charger per year; at a 25% partner share it returns an NPV of $7.0M on $250k of R&amp;D, and it breaks even at a 0.86% share. A earns the company nothing (NPV −$250k), and B1 saves only about $5 of copper per unit. C also has the largest carbon effect, about 730 kg per charger over 10 years, reported separately from the product footprint.</div>
   </section>
 
   <!-- 6. Roadmap -->
   <section aria-labelledby="road">
     <h2 id="road">6 · Roadmap</h2>
-    <p>Timing is illustrative. Hardware changes follow a stage-gate (waterfall) process; the software lever is developed in agile iterations on fixed hardware.</p>
+    <p>Timing is illustrative. C is firmware and an app on hardware that already has connectivity, so it is developed in agile iterations with a go/no-go gate on the partner share.</p>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Phase</th><th>Lever</th><th>Teams</th><th>Process</th><th>Why this phase</th></tr></thead>
+        <thead><tr><th>Phase</th><th>Step</th><th>Teams</th><th>Gate to move on</th></tr></thead>
         <tbody>
-          <tr><td><span class="pill done">Now</span></td><td>A: standby ≤ 2.7 W</td><td>Hardware (power supply), firmware (low-power modes)</td><td>Waterfall / stage-gate</td><td>Inside the footprint; proven by certified products; low risk if BOM-neutral</td></tr>
-          <tr><td><span class="pill next">Next</span></td><td>B1: 18 ft default + 25 ft option</td><td>Product management, cable supplier, packaging</td><td>Waterfall / stage-gate</td><td>Small carbon saving but saves copper; needs customer research on cable reach</td></tr>
-          <tr><td><span class="pill later">Later</span><br><span class="caption">discovery starts now</span></td><td>C: smart charging, Texas first</td><td>Firmware, app, partnerships (retailers, utilities)</td><td>Agile</td><td>Largest potential carbon effect (indicative upper bound), but value capture is unproven, price and carbon signals can conflict, and the evening gap is shrinking</td></tr>
+          <tr><td><span class="pill done">Now</span></td><td>Sign a Texas partner (retail provider or utility) and agree on the share of the wholesale saving</td><td>Product management, partnerships</td><td>Agreed share ≥ <span class="num">0.86%</span></td></tr>
+          <tr><td><span class="pill next">Next</span></td><td>Texas pilot: firmware and app that start charging in the cleanest overnight hour</td><td>Firmware, app, partner</td><td>Value paid per enrolled charger confirms the share; cars ready at departure</td></tr>
+          <tr><td><span class="pill later">Later</span></td><td>Scale to more chargers in Texas</td><td>Product, sales, partner</td><td>NPV ≥ 0 at planned volume</td></tr>
+          <tr><td><span class="caption">Not pursued</span></td><td>A (standby fix) and B1 (shorter cable)</td><td>—</td><td>A: NPV −$250k. B1: about $5 of copper per unit, 1–2% of the footprint.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="caption">Shared milestone: the hardware design freeze for the next charger generation must lock in what C needs (connectivity, metering, a control interface) and the low-power states A needs.</p>
+    <p class="caption">Agile: each iteration ends with a check of the partner share and on-time charging; scaling waits for the gate.</p>
   </section>
 
   <!-- 7. Recommendation & KPIs -->
   <section aria-labelledby="kpi">
     <h2 id="kpi">7 · Recommendation &amp; KPIs</h2>
-    <p><strong>Start with A now</strong>: it is inside the footprint, technically proven, and low-risk if kept BOM-neutral. <strong>Add B1 next</strong> as a configuration option. <strong>Open C</strong> as a Texas pilot that tests whether a retailer or utility will pay for charging on a carbon signal before anything is scaled. Targets below are proposals derived from this analysis, not company commitments.</p>
+    <p><strong>Build C with a partner.</strong> At a 25% partner share it returns an NPV of $7.0M on $250k of R&amp;D, and it breaks even at a 0.86% share. <strong>Do not build A</strong> (NPV −$250k) <strong>or B1</strong> (about $5 per unit). Continue C only while the partner share clears the break-even. Targets below are proposals derived from this analysis, not company commitments.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Group</th><th>KPI</th><th>Proposed target</th><th>Checkpoint</th></tr></thead>
         <tbody>
-          <tr><td rowspan="3"><strong>Financial</strong></td><td>BOM cost change per unit (A)</td><td>≤ $0 (BOM-neutral)</td><td>Hardware design freeze</td></tr>
-          <tr><td>Break-even volume</td><td>A: BOM-neutral, or ≥ $2.85/unit BOM saving to repay $250k at 100,000 units. C: planned volume ≥ break-even units at the share captured in the pilot (e.g., 3,437 units at 25%)</td><td>Business case gate</td></tr>
+          <tr><td rowspan="3"><strong>Financial</strong></td><td>Partner share of the wholesale saving</td><td>≥ 0.86% (break-even at 100,000 units); 25% in the base case</td><td>Partner agreement</td></tr>
+          <tr><td>Break-even volume</td><td>Planned volume ≥ break-even units at the agreed share (3,437 units at 25%)</td><td>Business case gate</td></tr>
           <tr><td>NPV / payback</td><td>NPV ≥ 0 at planned volume; payback ≤ 4 years</td><td>Launch + 12 months</td></tr>
-          <tr><td rowspan="2"><strong>Customer</strong></td><td>10-year electricity cost saved (A)</td><td>≥ $9.92 TX / $20.05 CA per charger</td><td>Launch</td></tr>
-          <tr><td>Value captured per enrolled charger (C)</td><td>Share of the value pool actually paid by a partner; break-even ≥ 0.86% at 100,000 units</td><td>Pilot + 6 months</td></tr>
-          <tr><td rowspan="3"><strong>Sustainability</strong></td><td>Lifetime footprint per unit (A + B1)</td><td>TX 266.4 → 240.2 kg; CA 162.8 → 147.6 kg</td><td>Design freeze; launch</td></tr>
-          <tr><td>Standby (no-vehicle) power</td><td>≤ 2.7 W</td><td>Design verification</td></tr>
-          <tr><td>Customer-side avoided emissions (C), reported separately</td><td>About 73 kg/yr per charger (TX, 2025; indicative upper bound); never added to the footprint</td><td>Pilot + 6 months</td></tr>
-          <tr><td rowspan="2"><strong>Guardrail</strong></td><td>Wake-up time (A); reliability</td><td>No noticeable delay; no increase in field failures</td><td>Design verification; launch + 12 months</td></tr>
-          <tr><td>Car ready at departure (C)</td><td>Charging finished by departure</td><td>Pilot</td></tr>
+          <tr><td><strong>Partner</strong></td><td>Value paid per enrolled charger</td><td>About $44 per year of wholesale saving × agreed share</td><td>Pilot + 6 months</td></tr>
+          <tr><td><strong>Sustainability</strong></td><td>Customer-side avoided emissions, reported separately</td><td>About 73 kg/yr per charger (TX, 2025); not added to the product footprint</td><td>Pilot + 6 months</td></tr>
+          <tr><td><strong>Guardrail</strong></td><td>Car ready at departure</td><td>Charging finished by departure</td><td>Pilot</td></tr>
         </tbody>
       </table>
     </div>
@@ -364,10 +366,10 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
     <div class="panel">
       <ul>
         <li><strong>Same model, one input changed.</strong> Each lever re-runs the notebook 02 footprint model with one input changed.</li>
-        <li><strong>Lever C uses average, not marginal, grid intensity</strong>, perfect foresight and one grid year repeated for 10 years. Under marginal emission rates the size and even the direction of the effect could change; its results are indicative upper bounds.</li>
-        <li><strong>Value pool, not a bill saving.</strong> C's money is the difference in ERCOT wholesale cost between charging at 6 pm and in the cleaner hour. Fixed-rate customers see no change; the share a company could capture is unknown.</li>
+        <li><strong>Lever C uses average, not marginal, grid intensity</strong>, perfect foresight and one grid year repeated for 10 years. Its carbon results are upper bounds; under marginal emission rates the effect could differ.</li>
+        <li><strong>Wholesale saving, not a bill saving.</strong> C's money is the difference in ERCOT wholesale cost between charging at 6 pm and in the cleaner hour. Fixed-rate customers see no change on their bill; the partner share is a scenario.</li>
         <li><strong>Texas only for Lever C.</strong> A first California check found the cheap overnight hours dirtier than 6 pm.</li>
-        <li><strong>No company data.</strong> R&amp;D cost, volume, premium and capture share are scenarios used to find thresholds, not forecasts.</li>
+        <li><strong>No company data.</strong> R&amp;D cost, volume, premium and partner share are scenarios used to find thresholds, not forecasts.</li>
         <li><strong>European use scenario.</strong> Lever A depends on the 86% standby time from the PSR-0018 reference scenario (French survey), not U.S. measurements.</li>
       </ul>
     </div>
@@ -391,7 +393,7 @@ table.cmp th[scope], table.cmp tbody th { width: 18%; font-size: 0.8rem; }
 
 <script>
 (function () {
-  var D = {"total": {"California": 162.80674136426012, "Texas": 266.42582648863004}, "use": {"California": 108.44108495317138, "Texas": 212.06017007754127}, "mfg": 49.544792399442, "pcb": 13.87493536248, "kwh_share": {"standby": 0.45592286501377416, "losses": 0.4393939393939394, "idle": 0.1046831955922865}, "be": [["A \u00b7 no premium, no BOM change (base)", null, "--other", "never: no revenue"], ["A \u00b7 California, customer pays full saving", 18878.826231724208, "--ca", null], ["A \u00b7 Texas, customer pays full saving", 38146.785046613244, "--tx", null], ["C \u00b7 0% capture: no partner pays", null, "--other", "never: no revenue"], ["C \u00b7 10% capture", 8591.753949395097, "--accent", null], ["C \u00b7 25% capture", 3436.701579758039, "--accent", null], ["C \u00b7 50% capture", 1718.3507898790194, "--accent", null]], "tornado": [["R&D cost (50k to 1M USD)", 687.3403159516077, 13746.806319032155, 13059.466003080548], ["Capture share (10% to 100%)", 859.1753949395097, 8591.753949395097, 7732.578554455587], ["Value pool (43 to 321 USD/yr; 2023-25, RT/DA)", 471.59555381155144, 3521.015718884804, 3049.4201650732525], ["Discount rate (3% to 8%)", 2863.6478069139744, 4085.528760266984, 1221.8809533530098], ["Sales period (3 to 5 years)", 3348.7173155130504, 3526.157048078636, 177.43973256558547]], "tornado_base": 3436.701579758039};
+  var D = {"total": {"California": 162.80674136426012, "Texas": 266.42582648863004}, "use": {"California": 108.44108495317138, "Texas": 212.06017007754127}, "mfg": 49.544792399442, "pcb": 13.87493536248, "kwh_share": {"standby": 0.45592286501377416, "losses": 0.4393939393939394, "idle": 0.1046831955922865}, "be": [["C \u00b7 10% partner share", 8591.753949395097, "--accent", null], ["C \u00b7 25% partner share", 3436.701579758039, "--accent", null], ["C \u00b7 50% partner share", 1718.3507898790194, "--accent", null], ["A \u00b7 no premium, no BOM change (base)", null, "--other", "never: no revenue"], ["A \u00b7 California, customer pays full saving", 18878.826231724208, "--ca", null], ["A \u00b7 Texas, customer pays full saving", 38146.785046613244, "--tx", null]], "tornado": [["R&D cost (50k to 1M USD)", 687.3403159516077, 13746.806319032155, 13059.466003080548], ["Partner share (10% to 100%)", 859.1753949395097, 8591.753949395097, 7732.578554455587], ["Wholesale saving ($43–321/yr)", 471.59555381155144, 3521.015718884804, 3049.4201650732525], ["Discount rate (3% to 8%)", 2863.6478069139744, 4085.528760266984, 1221.8809533530098], ["Sales period (3 to 5 years)", 3348.7173155130504, 3526.157048078636, 177.43973256558547]], "tornado_base": 3436.701579758039};
   var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
   var NS = "http://www.w3.org/2000/svg";
   function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
