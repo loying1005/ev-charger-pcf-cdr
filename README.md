@@ -324,6 +324,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 |---|---|---|
 | 2026-12-03 | Goal changed from "design a CDR plan to neutralize the residual emissions" to "evaluate design levers that cut the hotspots, with their business case." Validation (Monte Carlo, sensitivity tests) and CDR portfolio notebooks dropped. | The project's purpose moved from carbon removal to product decisions. |
 | 2026-12-08 | Review 2 fixes (notebook 03): removed product-level Scope 3 labels, removed A-vs-C multiplier, capture-share scenarios, tornado incl. capture share, Lever A premium base = 0, price-vs-carbon takeaway, C labeled as indicative upper bound. | External review of the notebook 03 business case. |
+| 2026-12-08 | Review 3 fixes (notebook 03): 0% capture downside, A/C base-case asymmetry note, footprint-target row, takeaways 3–4 rewritten, Scope 3 sentence reworded, consistent NPV range method, number format. | External review of the notebook 03 business case. |
 
 ## Sources
 
