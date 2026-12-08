@@ -298,10 +298,10 @@ Where public data did not exist, the study used the closest proxy, scored it low
 
 ## Next steps
 
-**Notebook 03 · Design levers & business case** (in progress)
-- Turn the hotspots into design levers: lower standby power (inside the PCF boundary), a second hardware lever (inside the boundary), and grid-aware smart charging (outside the boundary, qualitative only).
+**Notebook 03 · Design levers & business case** (done; [web page](https://loying1005.github.io/ev-charger-pcf-cdr/design-levers.html))
+- Three levers: lower standby power and an 18 ft default cable (inside the PCF boundary), and grid-aware smart charging in Texas (outside the boundary, reported separately).
 - Carbon and customer impact per lever, California vs. Texas.
-- Business case from thresholds, not forecasts: customer TCO, break-even volume, NPV and payback, sensitivity.
+- Business case from thresholds, not forecasts: break-even volume, NPV and payback, capture-share scenarios, sensitivity.
 - Roadmap, recommendation, and KPIs.
 
 **Data to improve** (open items)
@@ -316,7 +316,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 |---|---|
 | [`01_scope_boundary`](notebooks/01_scope_boundary.ipynb) | ✅ Complete |
 | [`02_inventory_calc`](notebooks/02_inventory_calc.ipynb) | ✅ Complete |
-| `03_design_levers` | 🔄 In progress |
+| `03_design_levers` | ✅ Done |
 
 ## Revision history
 
