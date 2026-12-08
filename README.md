@@ -302,7 +302,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 - Three levers: lower standby power and an 18 ft default cable (inside the PCF boundary), and grid-aware smart charging in Texas (outside the boundary, reported separately).
 - Carbon and customer impact per lever, California vs. Texas.
 - Business case from thresholds, not forecasts: break-even volume, NPV and payback, capture-share scenarios, sensitivity.
-- Roadmap, recommendation, and KPIs.
+- Recommendation: build grid-aware smart charging (C) with a partner (retail electricity provider or utility); A and B1 are not pursued. Roadmap and KPIs for C.
 
 **Data to improve** (open items)
 - Request the PlasticsEurope PC eco-profile.
@@ -325,6 +325,7 @@ Where public data did not exist, the study used the closest proxy, scored it low
 | 2026-12-03 | Goal changed from "design a CDR plan to neutralize the residual emissions" to "evaluate design levers that cut the hotspots, with their business case." Validation (Monte Carlo, sensitivity tests) and CDR portfolio notebooks dropped. | The project's purpose moved from carbon removal to product decisions. |
 | 2026-12-08 | Review 2 fixes (notebook 03): removed product-level Scope 3 labels, removed A-vs-C multiplier, capture-share scenarios, tornado incl. capture share, Lever A premium base = 0, price-vs-carbon takeaway, C labeled as indicative upper bound. | External review of the notebook 03 business case. |
 | 2026-12-08 | Review 3 fixes (notebook 03): 0% capture downside, A/C base-case asymmetry note, footprint-target row, takeaways 3–4 rewritten, Scope 3 sentence reworded, consistent NPV range method, number format. | External review of the notebook 03 business case. |
+| 2026-12-08 | Notebook 03 recommendation changed to Lever C only: build it with a partner; Levers A and B1 not pursued. Roadmap, KPIs and takeaways rewritten; numbers unchanged. | Product decision based on profit: A earns nothing in the base case, B1 is small, C breaks even at a 0.86% partner share. |
 
 ## Sources
 
