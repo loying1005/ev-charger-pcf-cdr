@@ -9,3 +9,6 @@ venv/
 
 # macOS
 .DS_Store
+
+# Large raw downloads (re-downloaded by notebook 03)
+data/raw/eia930/
