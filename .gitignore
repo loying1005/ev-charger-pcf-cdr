@@ -9,3 +9,7 @@ venv/
 
 # macOS
 .DS_Store
+
+# Large raw downloads for notebook 03 (download links in data/raw/SOURCES.md, S24-S26)
+data/raw/eia930/
+data/raw/ercot/
